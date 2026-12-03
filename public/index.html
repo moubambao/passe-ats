@@ -220,6 +220,18 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
 .btn.wa{background:#1E7A3C;border-color:#1E7A3C;color:#fff;text-decoration:none}
 .btn.wa:hover{background:#166330;border-color:#166330;color:#fff}
 .btn.wa svg{width:18px;height:18px}
+.btn.wa.quiet{background:transparent;border-color:var(--rule-soft);color:var(--ink-2);font-family:var(--body);font-weight:500;font-size:13px;text-transform:none;letter-spacing:0;padding:9px 12px}
+.btn.wa.quiet:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.plans{display:grid;gap:10px;margin-bottom:12px}
+.plan{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;text-align:left;padding:13px 14px;border:1.5px solid var(--ink);background:var(--paper);border-radius:0;transition:background .1s,color .1s}
+.plan:hover{background:var(--marker);color:var(--marker-ink)}
+.plan[disabled]{opacity:.5;cursor:wait}
+.plan-n{font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+.plan-d{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.plan:hover .plan-d{color:inherit}
+.plan b{grid-row:1/3;grid-column:2;font-family:var(--display);font-size:22px;font-weight:800;font-stretch:85%;white-space:nowrap}
+.note a,.foot a{color:inherit;text-underline-offset:3px}
+.codebox{font-family:var(--mono);font-size:11.5px;line-height:1.45;word-break:break-all;background:var(--marker-soft);padding:10px 12px;margin:10px 0;user-select:all}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;max-width:90vw;font-family:var(--mono);font-size:12.5px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .foot{margin-top:22px;font-size:12px;color:var(--ink-3);text-align:left;line-height:1.5;font-family:var(--mono);max-width:90ch}
@@ -266,7 +278,7 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
       <p class="note">Conversion automatique : structure à une colonne, titres standards, coordonnées isolées, puces normalisées. Instantané, illimité, sans IA.</p>
       <button class="btn lg" id="btnOptimize" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>
-        Optimiser avec l'IA — forfait
+        <span id="optLabel">Optimiser avec l'IA — forfait</span>
       </button>
       <p class="note" id="aiNote">L'IA réécrit le CV, intègre les mots-clés de l'offre et le fait tenir sur une page, sans inventer d'expérience. Accès avec un code de forfait. <button type="button" class="linkbtn" id="btnHaveCode">J'ai un code</button></p>
     </div>
@@ -354,6 +366,7 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
   </section>
 </main>
 <p class="foot">Exemple préchargé : candidature fictive de « Camille Durand » pour un poste de Social Media Manager. Remplacez-la par votre CV. L'analyse tourne entièrement dans votre navigateur ; l'optimisation par IA passe par le serveur de ce site : aucun compte n'est nécessaire.</p>
+<p class="foot"><a href="/legal.html#mentions">Mentions légales</a> · <a href="/legal.html#cgv">Conditions de vente</a> · <a href="/legal.html#confidentialite">Confidentialité</a></p>
 <div class="toast" id="toast" role="status"></div>
 
 <div class="modal hidden" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
@@ -362,15 +375,29 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
     <p class="eyebrow">Forfait IA</p>
     <h3 id="payTitle">Optimisation par l'IA</h3>
     <p class="modal-p" id="offerText">Réécriture complète du CV par l'IA, mots-clés de l'offre intégrés, format une page garanti.</p>
+    <div class="plans hidden" id="plans"></div>
+    <p class="note hidden" id="payLegal" style="margin-bottom:14px">Paiement unique par carte, sécurisé par Stripe. Sans abonnement, sans compte à créer. En payant, vous acceptez les <a href="/legal.html#cgv" target="_blank" rel="noopener">conditions de vente</a>.</p>
     <a class="btn primary lg wa" id="waLink" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5L9.1 6.9c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-      Demander un code sur WhatsApp
+      <span id="waLabel">Demander un code sur WhatsApp</span>
     </a>
     <p class="note" id="waNote">Vous recevez votre code par message, puis vous le saisissez ci-dessous.</p>
     <div class="field" style="margin-top:14px"><label for="accessCode">J'ai déjà un code</label>
       <div class="row"><input type="text" id="accessCode" autocomplete="off" placeholder="Votre code" style="flex:1;min-width:0"><button type="button" class="btn" id="btnCheckCode">Valider</button></div>
       <p class="note" id="codeStatus"></p></div>
     <p class="note" style="margin-top:14px">Sans code, la génération gratuite reste disponible : elle met votre CV au format ATS sans réécriture.</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="okModal" role="dialog" aria-modal="true" aria-labelledby="okTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-x" id="okClose" aria-label="Fermer">×</button>
+    <p class="eyebrow">Paiement confirmé</p>
+    <h3 id="okTitle">Votre forfait IA est actif</h3>
+    <p class="modal-p" id="okText" style="margin-bottom:6px"></p>
+    <p class="note">Il est déjà enregistré sur cet appareil. Pour l'utiliser ailleurs, ou si vous videz votre navigateur, conservez ce code et saisissez-le via « J'ai un code » :</p>
+    <p class="codebox" id="okCode"></p>
+    <div class="row"><button type="button" class="btn" id="okCopy">Copier le code</button><button type="button" class="btn primary" id="okGo">Optimiser mon CV</button></div>
   </div>
 </div>
 
@@ -694,6 +721,7 @@ async function optimize(){
   const btn = $('btnOptimize');
   if (state.aiOff){ toast('L\'IA n\'est pas disponible sur ce site pour le moment. Utilisez la génération gratuite.'); return; }
   if (state.needCode && !state.codeOk){ openPay(); return; }
+  if (state.stripe && state.codeOk && state.credits === 0){ $('codeStatus').textContent = 'Vos crédits sont épuisés. Reprenez un forfait pour continuer.'; openPay(); return; }
   btn.disabled = true; showTab('cv');
   $('cvEmpty').classList.add('hidden'); $('cvBody').classList.add('hidden'); $('aiProgress').classList.remove('hidden');
   $('aiStream').textContent = ''; $('aiStatusText').textContent = 'Réflexion en cours… (l\'IA lit le CV et l\'offre, cela prend en général 20 à 60 s)';
@@ -703,6 +731,7 @@ async function optimize(){
     const r = await fetch('/api/optimize', { method:'POST', signal: ctl.signal, headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ cv: state.cvText, job: state.jobText, missing: res.misses.map(m=>m.label), lang: $('lang').value, tone: $('tone').value, code: $('accessCode').value.trim() }) });
     if (!r.ok){ let msg = 'Erreur serveur (' + r.status + ')'; try { const j = await r.json(); msg = j.error || msg; } catch(e){} throw { code: r.status===401?'code':r.status===429?'rate_limited':'server', message: msg }; }
+    const left = r.headers.get('X-Credits-Left'); if (left !== null && left !== ''){ state.credits = Number(left); paintOffer(); }
     const reader = r.body.getReader(); const dec = new TextDecoder(); let full = '';
     while (true){ const {value, done} = await reader.read(); if (done) break; full += dec.decode(value, {stream:true});
       $('aiStatusText').textContent = 'Rédaction du CV optimisé…'; const st=$('aiStream'); st.textContent = full.slice(-900); st.scrollTop = st.scrollHeight; }
@@ -714,12 +743,13 @@ async function optimize(){
   } catch(e){
     const code = (e && e.name==='AbortError') ? 'cancelled' : e && e.code;
     const msg = code==='cancelled' ? 'Optimisation arrêtée.'
-      : code==='code' ? 'Code de forfait refusé ou expiré.'
+      : code==='code' ? (e.message || 'Code de forfait refusé ou expiré.')
       : code==='rate_limited' ? 'Trop de demandes en peu de temps : réessayez dans une minute.'
       : code==='invalid_json' ? 'L\'IA a renvoyé une réponse incomplète. Réessayez, ou raccourcissez le CV.'
       : 'L\'optimisation IA a échoué : ' + (e && e.message || 'erreur inconnue') + '.';
     toast(msg);
-    if (code==='code'){ state.codeOk = false; try { localStorage.removeItem('passeats_code'); } catch(x){} $('codeStatus').textContent = msg; openPay(); }
+    if (code==='code'){ state.codeOk = false; state.credits = null; try { localStorage.removeItem('passeats_code'); } catch(x){} $('accessCode').value = ''; $('codeStatus').textContent = msg; paintOffer(); openPay(); }
+    else if (state.stripe && state.codeOk) checkCode(true);
     if (state.cv) { $('cvBody').classList.remove('hidden'); } else { $('cvEmpty').classList.remove('hidden'); }
   } finally {
     $('aiProgress').classList.add('hidden'); btn.disabled = false; state.ctl = null;
@@ -729,21 +759,84 @@ $('btnOptimize').addEventListener('click', optimize);
 $('btnFree').addEventListener('click', ()=>{ if (wordCount(state.cvText) < 15){ toast('Collez ou importez d\'abord un CV.'); return; } heuristicConvert(); toast('CV généré au format ATS (version gratuite)'); });
 
 /* ---------- paywall modal ---------- */
-function openPay(){ $('payModal').classList.remove('hidden'); setTimeout(()=>$('accessCode').focus(), 50); }
+function openPay(){ $('payModal').classList.remove('hidden'); if (!state.stripe) setTimeout(()=>$('accessCode').focus(), 50); }
 function closePay(){ $('payModal').classList.add('hidden'); }
 $('payClose').addEventListener('click', closePay);
 $('payModal').addEventListener('click', e=>{ if (e.target===$('payModal')) closePay(); });
-document.addEventListener('keydown', e=>{ if (e.key==='Escape') closePay(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape'){ closePay(); $('okModal').classList.add('hidden'); } });
 $('btnHaveCode').addEventListener('click', openPay);
-async function checkCode(){
+const gen = n => n + (n > 1 ? ' générations IA restantes' : ' génération IA restante');
+// Texte du bouton et de la note selon l'état : paiement en ligne actif ou non, forfait en cours ou non.
+function paintOffer(){
+  if (state.aiOff) return;
+  const plans = state.plans || [];
+  if (state.codeOk && state.credits === 0){
+    $('optLabel').textContent = 'Optimiser avec l\'IA — dès ' + (plans[0] ? plans[0].price : 'forfait');
+    $('aiNote').firstChild.textContent = 'Votre forfait est terminé. Reprenez un forfait pour une nouvelle optimisation : ' + plans.map(p => p.name + ' ' + p.price).join(' · ') + '. ';
+  } else if (state.codeOk){
+    $('optLabel').textContent = 'Optimiser avec l\'IA';
+    $('aiNote').firstChild.textContent = (typeof state.credits === 'number' ? 'Forfait actif : ' + gen(state.credits) + '. ' : 'Forfait actif. ') + 'L\'IA réécrit le CV, intègre les mots-clés de l\'offre et le fait tenir sur une page, sans inventer d\'expérience. ';
+  } else if (state.stripe && plans.length){
+    $('optLabel').textContent = 'Optimiser avec l\'IA — dès ' + plans[0].price;
+    $('aiNote').firstChild.textContent = 'L\'IA réécrit le CV, intègre les mots-clés de l\'offre et le fait tenir sur une page, sans inventer d\'expérience. Paiement unique, sans abonnement : ' + plans.map(p => p.name + ' ' + p.price).join(' · ') + '. ';
+  }
+}
+async function buy(planId, btn){
+  document.querySelectorAll('.plan').forEach(b => b.disabled = true);
+  try {
+    const r = await fetch('/api/checkout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ plan: planId }) });
+    const j = await r.json();
+    if (r.ok && j.url){ location.href = j.url; return; }
+    $('codeStatus').textContent = j.error || 'Paiement indisponible pour le moment.';
+  } catch(e){ $('codeStatus').textContent = 'Paiement impossible (connexion).'; }
+  document.querySelectorAll('.plan').forEach(b => b.disabled = false);
+}
+function renderPlans(plans){
+  const box = $('plans'); box.textContent = '';
+  for (const p of plans){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'plan';
+    const n = document.createElement('span'); n.className = 'plan-n'; n.textContent = p.name;
+    const pr = document.createElement('b'); pr.textContent = p.price;
+    const d = document.createElement('span'); d.className = 'plan-d'; d.textContent = p.desc;
+    b.append(n, pr, d); b.addEventListener('click', () => buy(p.id, b)); box.append(b);
+  }
+  box.classList.remove('hidden'); $('payLegal').classList.remove('hidden');
+}
+async function checkCode(silent){
   const code = $('accessCode').value.trim(); if (!code){ $('codeStatus').textContent = 'Entrez un code.'; return false; }
-  $('codeStatus').textContent = 'Vérification…';
+  if (silent !== true) $('codeStatus').textContent = 'Vérification…';
   try {
     const r = await fetch('/api/code', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ code }) });
     const j = await r.json();
-    if (j.ok){ state.codeOk = true; try { localStorage.setItem('passeats_code', code); } catch(e){} $('codeStatus').textContent = 'Code valide — l\'IA est débloquée sur cet appareil.'; closePay(); toast('Forfait IA activé'); return true; }
-    state.codeOk = false; $('codeStatus').textContent = j.error || 'Code refusé.'; return false;
+    if (j.ok){
+      state.codeOk = true; state.credits = typeof j.credits === 'number' ? j.credits : null;
+      try { localStorage.setItem('passeats_code', code); } catch(e){}
+      $('codeStatus').textContent = state.credits !== null ? 'Forfait actif — ' + gen(state.credits) + '.' : 'Code valide — l\'IA est débloquée sur cet appareil.';
+      paintOffer(); if (silent !== true){ closePay(); toast('Forfait IA activé'); } return j;
+    }
+    if (r.status === 503) { $('codeStatus').textContent = j.error || 'Vérification momentanément impossible.'; return false; }
+    state.codeOk = false; state.credits = null; $('codeStatus').textContent = j.error || 'Code refusé.'; paintOffer();
+    if (j.reason){ try { localStorage.removeItem('passeats_code'); } catch(e){} }
+    return false;
   } catch(e){ $('codeStatus').textContent = 'Vérification impossible (connexion).'; return false; }
+}
+function closeOk(){ $('okModal').classList.add('hidden'); }
+$('okClose').addEventListener('click', closeOk);
+$('okModal').addEventListener('click', e=>{ if (e.target===$('okModal')) closeOk(); });
+$('okGo').addEventListener('click', closeOk);
+$('okCopy').addEventListener('click', async ()=>{ try { await navigator.clipboard.writeText($('okCode').textContent); toast('Code copié'); } catch(e){ toast('Sélectionnez le code pour le copier.'); } });
+// Retour de la page de paiement : ?session_id=cs_... (succès) ou ?paiement=annule.
+async function handleReturn(){
+  let q; try { q = new URLSearchParams(location.search); } catch(e){ return false; }
+  const sid = q.get('session_id'), cancelled = q.get('paiement') === 'annule';
+  if (!sid && !cancelled) return false;
+  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  if (cancelled){ toast('Paiement annulé : rien n\'a été débité.'); return false; }
+  $('accessCode').value = sid;
+  const j = await checkCode(true);
+  if (j){ $('okText').textContent = 'Merci ! Vous disposez de ' + (j.credits ?? 0) + ((j.credits ?? 0) > 1 ? ' générations IA' : ' génération IA') + '. Collez votre CV et l\'offre visée, puis lancez l\'optimisation.'; $('okCode').textContent = sid; $('okModal').classList.remove('hidden'); toast('Paiement confirmé'); }
+  else { openPay(); }
+  return true;
 }
 $('btnCheckCode').addEventListener('click', checkCode);
 $('accessCode').addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); checkCode(); } });
@@ -976,10 +1069,16 @@ $('expPdf').addEventListener('click', ()=>{
   try {
     const r = await fetch('/api/config'); const c = await r.json();
     if (!c.ai){ state.aiOff = true; $('aiNote').textContent = 'L\'optimisation par IA n\'est pas disponible sur ce site pour le moment. La génération gratuite fonctionne normalement.'; }
-    if (c.offer) $('offerText').textContent = c.offer;
-    if (c.whatsapp){ const msg = encodeURIComponent(c.waMessage || 'Bonjour, je souhaite un code de forfait IA pour Passe-ATS.'); $('waLink').href = 'https://wa.me/' + c.whatsapp + '?text=' + msg; }
-    else { $('waLink').classList.add('hidden'); $('waNote').textContent = 'Contactez la personne qui vous a transmis ce site pour obtenir un code.'; }
-    if (c.accessCode){ state.needCode = true; let saved=''; try { saved = localStorage.getItem('passeats_code') || ''; } catch(e){} if (saved){ $('accessCode').value = saved; checkCode(); } }
+    state.stripe = Boolean(c.stripe && c.plans && c.plans.length); state.plans = c.plans || [];
+    if (c.offer && !state.stripe) $('offerText').textContent = c.offer;
+    if (c.whatsapp){ const msg = encodeURIComponent(c.waMessage || (state.stripe ? 'Bonjour, j\'ai une question sur Passe-ATS.' : 'Bonjour, je souhaite un code de forfait IA pour Passe-ATS.')); $('waLink').href = 'https://wa.me/' + c.whatsapp + '?text=' + msg; }
+    else { $('waLink').classList.add('hidden'); $('waNote').textContent = state.stripe ? '' : 'Contactez la personne qui vous a transmis ce site pour obtenir un code.'; }
+    if (state.stripe && !state.aiOff){
+      renderPlans(state.plans); paintOffer();
+      $('waLink').classList.remove('primary','lg'); $('waLink').classList.add('quiet'); $('waLabel').textContent = 'Une question ? Écrire sur WhatsApp';
+      $('waNote').classList.add('hidden');
+    }
+    if (c.accessCode){ state.needCode = true; const back = await handleReturn(); let saved=''; try { saved = localStorage.getItem('passeats_code') || ''; } catch(e){} if (!back && saved){ $('accessCode').value = saved; checkCode(); } }
   } catch(e){ state.aiOff = true; $('aiNote').textContent = 'Serveur IA injoignable : génération gratuite uniquement.'; }
 })();
 async function deliver(filename, data, mime){
