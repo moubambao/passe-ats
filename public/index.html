@@ -259,7 +259,7 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
         <input type="file" id="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
         <strong>Déposez un fichier</strong> ou cliquez pour choisir<br><span class="note">PDF, Word (.docx) ou texte · le fichier reste dans votre navigateur</span>
       </label>
-      <div class="status" id="fileStatus"><span class="dot"></span><span>Aucun fichier importé — vous pouvez aussi coller le texte ci-dessous.</span></div>
+      <div class="status" id="fileStatus"><span class="dot"></span><span>Aucun fichier importé. Vous pouvez aussi coller le texte ci-dessous.</span></div>
       <div class="field">
         <label for="cvText">Texte du CV <small id="cvCount">0 mots</small></label>
         <textarea id="cvText" placeholder="Collez ici le contenu de votre CV…" spellcheck="false"></textarea>
@@ -272,13 +272,13 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
         <div class="field"><label for="lang">Langue du CV final</label>
           <select id="lang"><option value="auto">Même langue que le CV</option><option value="fr">Français</option><option value="en">Anglais</option></select></div>
         <div class="field"><label for="tone">Style de rédaction</label>
-          <select id="tone"><option value="sobre">Sobre et factuel — 1 page</option><option value="impact">Orienté résultats — 1 page</option><option value="concis">Très concis — 1 page courte</option><option value="detaille">Détaillé — 2 pages max</option></select></div>
+          <select id="tone"><option value="sobre">Sobre et factuel (1 page)</option><option value="impact">Orienté résultats (1 page)</option><option value="concis">Très concis (1 page courte)</option><option value="detaille">Détaillé (2 pages max)</option></select></div>
       </div>
-      <button class="btn primary lg" id="btnFree" type="button">Générer mon CV ATS — gratuit</button>
+      <button class="btn primary lg" id="btnFree" type="button">Générer mon CV ATS gratuitement</button>
       <p class="note">Conversion automatique : structure à une colonne, titres standards, coordonnées isolées, puces normalisées. Instantané, illimité, sans IA.</p>
       <button class="btn lg" id="btnOptimize" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>
-        <span id="optLabel">Optimiser avec l'IA — forfait</span>
+        <span id="optLabel">Optimiser avec l'IA (forfait)</span>
       </button>
       <p class="note" id="aiNote">L'IA réécrit le CV, intègre les mots-clés de l'offre et le fait tenir sur une page, sans inventer d'expérience. Accès avec un code de forfait. <button type="button" class="linkbtn" id="btnHaveCode">J'ai un code</button></p>
     </div>
@@ -288,7 +288,7 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
   <section class="panel" id="results">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="analyse" id="tabAnalyse">Analyse ATS</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="cv" id="tabCv">CV optimisé <span class="cnt" id="cvBadge">—</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="cv" id="tabCv">CV optimisé <span class="cnt" id="cvBadge">-</span></button>
       <button class="tab" role="tab" aria-selected="false" data-tab="export" id="tabExport">Exporter</button>
     </div>
 
@@ -299,7 +299,7 @@ select,input[type=text]{padding:8px 10px;border:1.5px solid var(--rule-soft);bac
           <div class="bignum"><span id="scoreNum">0</span><small>/100</small></div>
           <div class="verdict">
             <p class="eyebrow" id="scoreLabel">Score ATS estimé</p>
-            <h3 id="verdictTitle">—</h3>
+            <h3 id="verdictTitle">…</h3>
             <p id="verdictText"></p>
             <span class="delta hidden" id="deltaPill"></span>
           </div>
@@ -599,10 +599,10 @@ function renderAnalysis(res, prev){
   const s = res.score; $('scoreNum').textContent = s;
   const stamp = $('stamp'); stamp.className = 'stamp ' + (s>=70?'':s>=50?'mid':'bad');
   stamp.innerHTML = (s>=70?'Admis':s>=50?'À revoir':'Filtré') + '<span>lecture ATS</span>';
-  const [t,d] = s>=85?['Excellent — prêt à être envoyé','Ce CV est structuré et lisible par les ATS. Vérifiez seulement les mots-clés restants avant chaque candidature.']
-    : s>=70?['Bon — quelques ajustements','Le CV passera la plupart des filtres. Les points en orange ci-dessous font gagner les derniers points.']
-    : s>=50?['Moyen — risque de filtrage','Plusieurs critères importants manquent. L\'optimisation IA corrige la structure et intègre les mots-clés.']
-    : ['Faible — probablement filtré','En l\'état, un ATS classera ce CV bas. Lancez l\'optimisation pour le restructurer.'];
+  const [t,d] = s>=85?['Excellent : prêt à être envoyé','Ce CV est structuré et lisible par les ATS. Vérifiez seulement les mots-clés restants avant chaque candidature.']
+    : s>=70?['Bon : quelques ajustements','Le CV passera la plupart des filtres. Les points en orange ci-dessous font gagner les derniers points.']
+    : s>=50?['Moyen : risque de filtrage','Plusieurs critères importants manquent. L\'optimisation IA corrige la structure et intègre les mots-clés.']
+    : ['Faible : probablement filtré','En l\'état, un ATS classera ce CV bas. Lancez l\'optimisation pour le restructurer.'];
   $('verdictTitle').textContent = t; $('verdictText').textContent = d;
   const pill = $('deltaPill');
   if (prev != null && prev !== s){ pill.classList.remove('hidden'); pill.classList.toggle('neg', s<prev); pill.textContent = `${s>prev?'▲':'▼'} ${Math.abs(s-prev)} pts par rapport au CV d'origine (${prev})`; }
@@ -669,7 +669,7 @@ async function readFile(file){
     }
     text = text.replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
     $('cvText').value = text; onCvInput();
-    st.className = 'status ok'; st.lastElementChild.textContent = `${file.name} importé — ${wordCount(text)} mots extraits.`;
+    st.className = 'status ok'; st.lastElementChild.textContent = `${file.name} importé : ${wordCount(text)} mots extraits.`;
     if (/\|.*\|/.test(text) || /\t/.test(text)) toast('Le fichier semble contenir des colonnes ou tableaux : vérifiez le texte extrait.');
   } catch(e){
     st.className = 'status bad'; st.lastElementChild.textContent = e.message || 'Impossible de lire ce fichier.';
@@ -696,7 +696,7 @@ function onCvInput(){
 }
 $('cvText').addEventListener('input', onCvInput);
 $('jobText').addEventListener('input', onCvInput);
-$('btnExample').addEventListener('click', ()=>{ $('cvText').value = EXAMPLE_CV; $('jobText').value = EXAMPLE_JOB; state.cv=null; $('cvBadge').textContent='—'; onCvInput(); showTab('analyse'); toast('Exemple rechargé (candidature fictive)'); });
+$('btnExample').addEventListener('click', ()=>{ $('cvText').value = EXAMPLE_CV; $('jobText').value = EXAMPLE_JOB; state.cv=null; $('cvBadge').textContent='-'; onCvInput(); showTab('analyse'); toast('Exemple rechargé (candidature fictive)'); });
 
 function setStep(n){ [1,2,3,4].forEach(i=>{ const s=$('st'+i); s.classList.toggle('done', i<n); s.classList.toggle('current', i===n); }); }
 
@@ -771,13 +771,13 @@ function paintOffer(){
   if (state.aiOff) return;
   const plans = state.plans || [];
   if (state.codeOk && state.credits === 0){
-    $('optLabel').textContent = 'Optimiser avec l\'IA — dès ' + (plans[0] ? plans[0].price : 'forfait');
+    $('optLabel').textContent = 'Optimiser avec l\'IA ' + (plans[0] ? 'dès ' + plans[0].price : '(forfait)');
     $('aiNote').firstChild.textContent = 'Votre forfait est terminé. Reprenez un forfait pour une nouvelle optimisation : ' + plans.map(p => p.name + ' ' + p.price).join(' · ') + '. ';
   } else if (state.codeOk){
     $('optLabel').textContent = 'Optimiser avec l\'IA';
     $('aiNote').firstChild.textContent = (typeof state.credits === 'number' ? 'Forfait actif : ' + gen(state.credits) + '. ' : 'Forfait actif. ') + 'L\'IA réécrit le CV, intègre les mots-clés de l\'offre et le fait tenir sur une page, sans inventer d\'expérience. ';
   } else if (state.stripe && plans.length){
-    $('optLabel').textContent = 'Optimiser avec l\'IA — dès ' + plans[0].price;
+    $('optLabel').textContent = 'Optimiser avec l\'IA dès ' + plans[0].price;
     $('aiNote').firstChild.textContent = 'L\'IA réécrit le CV, intègre les mots-clés de l\'offre et le fait tenir sur une page, sans inventer d\'expérience. Paiement unique, sans abonnement : ' + plans.map(p => p.name + ' ' + p.price).join(' · ') + '. ';
   }
 }
@@ -811,7 +811,7 @@ async function checkCode(silent){
     if (j.ok){
       state.codeOk = true; state.credits = typeof j.credits === 'number' ? j.credits : null;
       try { localStorage.setItem('passeats_code', code); } catch(e){}
-      $('codeStatus').textContent = state.credits !== null ? 'Forfait actif — ' + gen(state.credits) + '.' : 'Code valide — l\'IA est débloquée sur cet appareil.';
+      $('codeStatus').textContent = state.credits !== null ? 'Forfait actif : ' + gen(state.credits) + '.' : 'Code valide : l\'IA est débloquée sur cet appareil.';
       paintOffer(); if (silent !== true){ closePay(); toast('Forfait IA activé'); } return j;
     }
     if (r.status === 503) { $('codeStatus').textContent = j.error || 'Vérification momentanément impossible.'; return false; }
